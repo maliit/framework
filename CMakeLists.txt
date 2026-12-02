@@ -537,6 +537,9 @@ if(enable-tests)
     create_test(ut_mkeyoverride)
     create_test(ft_exampleplugin)
     create_test(ft_mimpluginmanager test-stubs ${DUMMY_PLUGINS})
+    if(enable-wayland)
+        create_test(ut_waylandplatform)
+    endif()
 
     file(COPY tests/qmlplugin/helloworld.qml
          DESTINATION ${CMAKE_BINARY_DIR}/examples/plugins/qml/helloworld)
