@@ -47,6 +47,8 @@ void WaylandPlatform::setInputRegion(QWindow* window,
     }
 
     window->setMask(region);
+    // An empty mask means no mask, so the whole window would take input. An empty region means no input here.
+    window->setFlag(Qt::WindowTransparentForInput, region.isEmpty());
 }
 
 WaylandPlatform::~WaylandPlatform()
