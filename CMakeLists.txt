@@ -30,7 +30,7 @@ set(CMAKE_AUTOMOC ON)
 find_package(PkgConfig REQUIRED)
 
 if(with-qt6)
-  find_package(Qt6 6.0 REQUIRED COMPONENTS Core DBus Gui Quick)
+  find_package(Qt6 6.0 REQUIRED COMPONENTS Core DBus Gui GuiPrivate Quick)
 endif()
 
 if(Qt6_FOUND)
@@ -317,6 +317,9 @@ if(enable-qt-inputcontext)
 
     add_library(maliitplatforminputcontextplugin MODULE ${INPUT_CONTEXT_SOURCES})
     target_link_libraries(maliitplatforminputcontextplugin maliit-connection Qt::Quick)
+    if(Qt6_FOUND)
+        target_link_libraries(maliitplatforminputcontextplugin Qt6::GuiPrivate)
+    endif()
 endif()
 
 if(enable-wayland)
@@ -457,7 +460,7 @@ if(enable-glib)
     install(FILES ${CMAKE_BINARY_DIR}/maliit-glib.pc DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig)
 endif()
 
-if(enable-qt5-inputcontext)
+if(enable-qt-inputcontext)
     install(TARGETS maliitplatforminputcontextplugin LIBRARY DESTINATION ${QT_PLUGINS_INSTALL_DIR}/platforminputcontexts)
 endif()
 
